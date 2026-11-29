@@ -12,6 +12,9 @@ STOP6 = 820.0
 STOP7 = 910.0
 STOP8 = PATH_LENGTH
 
+TV_X_CENTER = -6.0
+TV_Y_CENTER = 1.0
+
 local function sign(v)
 	return v > 0 and 1 or (v == 0 and 0 or -1)
 end
@@ -19,6 +22,8 @@ end
 function init(self)
 	self.path_pos = 0.0
 	self.pos = go.get_position()
+	self.occupant = nil
+	self.adjust = false
 end
 
 function final(self)
@@ -78,6 +83,47 @@ function update(self, dt)
 	self.pos.x = 272.0 + 171.0 * (group_data.xpos[a] + t * (group_data.xpos[b] - group_data.xpos[a]))
 	self.pos.y = 188.0 + 116.0 * (group_data.ypos[a] + t * (group_data.ypos[b] - group_data.ypos[a]))
 	go.set_position(self.pos)
+
+	if self.occupant ~= nil and self.adjust then
+		local adjusted = false
+		local z_angle = go.get(self.occupant, "euler.z") * math.pi / 180.0
+		if z_angle < -0.1 then
+			z_angle = z_angle + dt * 9.0
+			adjusted = true
+		elseif z_angle > 0.1 then
+			z_angle = z_angle - dt * 9.0
+			adjusted = true
+		else
+			z_angle = 0.0
+		end
+		local pos = go.get_position(self.occupant)
+		if pos.y < TV_Y_CENTER -2.0 then
+			pos.y = pos.y + dt * 100.0
+			adjusted = true
+		elseif pos.y > TV_Y_CENTER + 2.0 then
+			pos.y = pos.y - dt * 100.0
+			adjusted = true
+		else
+			pos.y = TV_Y_CENTER
+		end
+		if pos.x < TV_X_CENTER - 2.0 then
+			pos.x = pos.x + dt * 100.0
+			adjusted = true
+		elseif pos.x > TV_X_CENTER + 2.0 then
+			pos.x = pos.x - dt * 100.0
+			adjusted = true
+		else
+			pos.x = TV_X_CENTER
+		end
+		go.set_position(pos, self.occupant)
+		go.set_rotation(vmath.quat_rotation_z(z_angle), self.occupant)
+		if not adjusted then
+			msg.post("/game_area#game_area", "hit")
+			self.adjust = false
+			msg.post("#collisionobject", "disable")
+			sprite.play_flipbook("#sprite", hash("small_tv_disabled"))
+		end
+	end
 end
 
 function late_update(self, dt)
@@ -99,6 +145,18 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("position") then
 		--print(message.path_pos)
 		self.path_pos = message.path_pos
+		sprite.play_flipbook("#sprite", hash("small_tv"))
+		msg.post("#collisionobject", "enable")
+	elseif message_id == hash("contact_point_response") then
+		if self.occupant == nil then
+			local pos = go.get_position(message.other_id)
+			local rot = go.get_rotation(message.other_id)
+			local id = factory.create("/game_area#character_factory", pos, rot)
+			self.occupant = id
+			go.set_parent(id, go.get_id(), true)
+			go.delete(message.other_id)
+			self.adjust = true
+		end
 	end
 end
 
