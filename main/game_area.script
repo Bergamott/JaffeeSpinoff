@@ -47,6 +47,7 @@ function init(self)
 	self.characters = {}
 	self.selected = 0
 	self.angle = 0
+	self.tv_speed = 0.3
 	setup_characters(self)
 
 	self.state = 0
@@ -61,7 +62,7 @@ end
 function update(self, dt)
 	if self.state == 0 then
 		for i, tv_url in ipairs(TV_URLS) do
-			msg.post(tv_url,"position", { path_pos = (i-1)*group_data.length / 6})
+			msg.post(tv_url,"offset", { path_offset = (i-1)*group_data.length / 6})
 		end
 		self.state = 1
 	elseif self.state == 2 then
@@ -71,9 +72,15 @@ function update(self, dt)
 		end
 		go.set_rotation(vmath.quat_rotation_z(self.angle), "/arrow")
 	end
-	-- Add update code here
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
+
+	if self.state >= 1 then
+		group_data.base = group_data.base + dt * self.tv_speed
+		if group_data.base > group_data.length then
+			group_data.base = group_data.base - group_data.length
+		elseif group_data.base < 0 then
+			group_data.base = group_data.base + group_data.length
+		end
+	end
 end
 
 function late_update(self, dt)

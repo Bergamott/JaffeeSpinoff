@@ -21,6 +21,7 @@ end
 
 function init(self)
 	self.path_pos = 0.0
+	self.path_offset = 0.0
 	self.pos = go.get_position()
 	self.occupant = nil
 	self.adjust = false
@@ -33,8 +34,12 @@ function final(self)
 end
 
 function update(self, dt)
-	self.path_pos = self.path_pos + dt * TV_SPEED
-	if self.path_pos >= group_data.length then
+	--self.path_pos = self.path_pos + dt * TV_SPEED
+	--if self.path_pos >= group_data.length then
+	--	self.path_pos = self.path_pos - group_data.length
+	--end
+	self.path_pos = group_data.base + self.path_offset
+	if self.path_pos > group_data.length then
 		self.path_pos = self.path_pos - group_data.length
 	end
 
@@ -142,9 +147,8 @@ function fixed_update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id == hash("position") then
-		--print(message.path_pos)
-		self.path_pos = message.path_pos
+	if message_id == hash("offset") then
+		self.path_offset = message.path_offset
 		sprite.play_flipbook("#sprite", hash("small_tv"))
 		msg.post("#collisionobject", "enable")
 	elseif message_id == hash("contact_point_response") then
