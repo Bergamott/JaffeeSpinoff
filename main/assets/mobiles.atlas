@@ -29,6 +29,24 @@ images {
 images {
   image: "/main/assets/images/hatter_light.png"
 }
+images {
+  image: "/main/assets/images/pierced.png"
+}
+images {
+  image: "/main/assets/images/pierced_light.png"
+}
+images {
+  image: "/main/assets/images/twohead.png"
+}
+images {
+  image: "/main/assets/images/twohead_light.png"
+}
+images {
+  image: "/main/assets/images/dog.png"
+}
+images {
+  image: "/main/assets/images/dog_light.png"
+}
 animations {
   id: "jacked_flash"
   images {
@@ -58,6 +76,39 @@ animations {
   }
   images {
     image: "/main/assets/images/hatter.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 4
+}
+animations {
+  id: "pierced_flash"
+  images {
+    image: "/main/assets/images/pierced_light.png"
+  }
+  images {
+    image: "/main/assets/images/pierced.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 4
+}
+animations {
+  id: "twohead_flash"
+  images {
+    image: "/main/assets/images/twohead_light.png"
+  }
+  images {
+    image: "/main/assets/images/twohead.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 4
+}
+animations {
+  id: "dog_flash"
+  images {
+    image: "/main/assets/images/dog_light.png"
+  }
+  images {
+    image: "/main/assets/images/dog.png"
   }
   playback: PLAYBACK_LOOP_FORWARD
   fps: 4

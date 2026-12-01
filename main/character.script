@@ -1,6 +1,7 @@
 go.property("type", 1)
-NORMAL_LOOKS = {"jacked", "girl", "hatter"}
-FLASH_LOOKS = {"jacked_flash", "girl_flash", "hatter_flash"}
+NORMAL_LOOKS = {"jacked", "girl", "hatter", "pierced", "twohead", "dog"}
+FLASH_LOOKS = {"jacked_flash", "girl_flash", "hatter_flash", "pierced_flash",
+	"twohead_flash", "dog_flash"}
 
 function init(self)
 	sprite.play_flipbook("#sprite", hash(NORMAL_LOOKS[self.type]))
