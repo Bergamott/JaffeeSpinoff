@@ -5,6 +5,8 @@ TV_URLS = {"/tv1#tv","/tv2#tv","/tv3#tv","/tv4#tv","/tv5#tv","/tv6#tv"}
 ARROW_SPEED = 1.0
 THROW_SPEED = 40.0
 
+CHARACTER_TYPES = {1, 2, 3, 1, 1, 1}
+
 local function sign(v)
 	return v > 0 and 1 or (v == 0 and 0 or -1)
 end
@@ -12,7 +14,7 @@ end
 local function setup_characters(self)
 	for i=0,5 do
 		local pos = vmath.vector3(260.0+48.0*((i%3)-1.0), 188.0+56.0*(0.5-math.floor(i/3)), 0.1)
-		local id = factory.create("/game_area#character_factory", pos)
+		local id = factory.create("/game_area#character_factory", pos, nil, {type = CHARACTER_TYPES[i+1]})
 		table.insert(self.characters, id)
 	end
 	self.selected = 1
@@ -146,7 +148,8 @@ function on_input(self, action_id, action)
 			local impulse = vmath.rotate(vmath.quat_rotation_z(self.angle),
 				vmath.vector3(THROW_SPEED, 0, 0))
 			local id = factory.create("/game_area#fly_character_factory", pos,
-				vmath.quat_rotation_z(self.angle-math.pi/2.0), {start_impulse = impulse})
+				vmath.quat_rotation_z(self.angle-math.pi/2.0), {start_impulse = impulse,
+					type = CHARACTER_TYPES[self.selected]})
 			go.delete(self.characters[self.selected])
 			self.characters[self.selected] = 0
 			self.state = 3

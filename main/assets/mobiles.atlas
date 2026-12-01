@@ -17,6 +17,18 @@ images {
 images {
   image: "/main/assets/images/empty.png"
 }
+images {
+  image: "/main/assets/images/girl.png"
+}
+images {
+  image: "/main/assets/images/girl_light.png"
+}
+images {
+  image: "/main/assets/images/hatter.png"
+}
+images {
+  image: "/main/assets/images/hatter_light.png"
+}
 animations {
   id: "jacked_flash"
   images {
@@ -24,6 +36,28 @@ animations {
   }
   images {
     image: "/main/assets/images/jacked.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 4
+}
+animations {
+  id: "girl_flash"
+  images {
+    image: "/main/assets/images/girl_light.png"
+  }
+  images {
+    image: "/main/assets/images/girl.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 4
+}
+animations {
+  id: "hatter_flash"
+  images {
+    image: "/main/assets/images/hatter_light.png"
+  }
+  images {
+    image: "/main/assets/images/hatter.png"
   }
   playback: PLAYBACK_LOOP_FORWARD
   fps: 4

@@ -1,6 +1,8 @@
 go.property("start_impulse", vmath.vector3(1,0,0))
+go.property("type", 1)
 
 function init(self)
+	sprite.play_flipbook("#sprite", hash(NORMAL_LOOKS[self.type]))
 	local body = b2d.get_body("#collisionobject")
 	local center = b2d.body.get_world_center(body)
 	b2d.body.apply_linear_impulse(body, self.start_impulse, center)

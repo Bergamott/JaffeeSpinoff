@@ -1,6 +1,9 @@
+go.property("type", 1)
+NORMAL_LOOKS = {"jacked", "girl", "hatter"}
+FLASH_LOOKS = {"jacked_flash", "girl_flash", "hatter_flash"}
+
 function init(self)
-	-- Add initialization code here
-	-- Learn more: https://defold.com/manuals/script/
+	sprite.play_flipbook("#sprite", hash(NORMAL_LOOKS[self.type]))
 end
 
 function final(self)
@@ -29,9 +32,9 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("activate") then
-		sprite.play_flipbook("#sprite", hash("jacked_flash"))
+		sprite.play_flipbook("#sprite", hash(FLASH_LOOKS[self.type]))
 	elseif message_id == hash("deactivate") then
-		sprite.play_flipbook("#sprite", hash("jacked"))
+		sprite.play_flipbook("#sprite", hash(NORMAL_LOOKS[self.type]))
 	end
 end
 
