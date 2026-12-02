@@ -13,6 +13,7 @@ function init(self)
 	self.pos = go.get_position()
 	self.occupant = nil
 	self.adjust = false
+	self.character_scale = 1.0
 end
 
 function update(self, dt)
@@ -67,7 +68,14 @@ function update(self, dt)
 		else
 			pos.x = TV_X_CENTER
 		end
+		if self.character_scale > 0.75 then
+			self.character_scale = self.character_scale - 0.6 * dt
+			adjusted = true
+		else
+			self.character_scale = 0.75
+		end
 		go.set_position(pos, self.occupant)
+		go.set_scale_xy(self.character_scale, self.occupant)
 		go.set_rotation(vmath.quat_rotation_z(z_angle), self.occupant)
 		if not adjusted then
 			msg.post("/game_area#game_area", "hit")
