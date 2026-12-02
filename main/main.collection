@@ -430,3 +430,188 @@ embedded_instances {
     x: -50.0
   }
 }
+embedded_instances {
+  id: "intro"
+  children: "intro_tv1"
+  children: "intro_tv2"
+  children: "intro_tv3"
+  children: "intro_tv4"
+  data: "embedded_components {\n"
+  "  id: \"background\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"intro_background\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/assets/decorations.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  position {\n"
+  "    x: 270.0\n"
+  "    y: 188.0\n"
+  "  }\n"
+  "  scale {\n"
+  "    x: 10.0\n"
+  "    y: 7.0\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"title\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"title\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/assets/decorations.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  position {\n"
+  "    x: 272.0\n"
+  "    y: 261.0\n"
+  "    z: 0.06\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"medium_tv\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"medium_tv\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/assets/decorations.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  position {\n"
+  "    x: 264.0\n"
+  "    y: 178.0\n"
+  "    z: 0.01\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"mask\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"tv_mask\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/assets/decorations.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  position {\n"
+  "    x: 178.0\n"
+  "    y: 178.0\n"
+  "    z: 0.05\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"press_space\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"press_space\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/assets/decorations.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  position {\n"
+  "    x: 272.0\n"
+  "    y: 118.0\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    z: 0.8
+  }
+}
+embedded_instances {
+  id: "intro_tv1"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"small_tv\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/assets/mobiles.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 50.0
+    y: 72.0
+    z: 0.01
+  }
+}
+embedded_instances {
+  id: "intro_tv2"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"small_tv\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 81.0\\n"
+  "  y: 59.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/assets/mobiles.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 200.0
+    y: 72.0
+    z: 0.01
+  }
+}
+embedded_instances {
+  id: "intro_tv3"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"small_tv\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 81.0\\n"
+  "  y: 59.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/assets/mobiles.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 350.0
+    y: 72.0
+    z: 0.01
+  }
+}
+embedded_instances {
+  id: "intro_tv4"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"small_tv\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 81.0\\n"
+  "  y: 59.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/assets/mobiles.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 500.0
+    y: 72.0
+    z: 0.01
+  }
+}

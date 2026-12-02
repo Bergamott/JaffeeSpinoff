@@ -48,6 +48,7 @@ function init(self)
 	self.selected = 0
 	self.angle = 0
 	self.tv_speed = 0.3
+	self.counter = 0
 	setup_characters(self)
 
 	self.state = 0
@@ -75,6 +76,14 @@ function update(self, dt)
 			group_data.base = group_data.base + group_data.length
 		end
 	end
+	if self.state == 4 then -- Level done or failed
+		self.counter = self.counter - dt
+		if self.counter <= 0 then
+
+			
+			self.state = 5
+		end
+	end
 end
 
 function on_message(self, message_id, message, sender)
@@ -87,6 +96,7 @@ function on_message(self, message_id, message, sender)
 			msg.post(self.characters[self.selected], "activate")
 			self.state = 1
 		else
+			self.counter = 2.0
 			self.state = 4
 		end
 

@@ -7,4 +7,19 @@ images {
 images {
   image: "/main/assets/images/big_tv.png"
 }
+images {
+  image: "/main/assets/images/title.png"
+}
+images {
+  image: "/main/assets/images/medium_tv.png"
+}
+images {
+  image: "/main/assets/images/tv_mask.png"
+}
+images {
+  image: "/main/assets/images/intro_background.png"
+}
+images {
+  image: "/main/assets/images/press_space.png"
+}
 extrude_borders: 2
