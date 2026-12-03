@@ -2,6 +2,10 @@ SCROLL_SPEED = 45.0
 
 function init(self)
 	self.tvs = {"/intro_tv1","/intro_tv2","/intro_tv3","/intro_tv4"}
+	self.character = nil
+	self.state = 1
+	self.jump_speed = 0
+	self.target_tv = nil
 end
 
 function final(self)
@@ -11,7 +15,51 @@ function final(self)
 end
 
 function update(self, dt)
-	
+	for i, tv_id in ipairs(self.tvs) do
+		local pos = go.get_position(tv_id)
+		pos.x = pos.x - dt * SCROLL_SPEED
+		if pos.x < 0 then
+			pos.x = pos.x + 600.0
+		end
+		go.set_position(pos, tv_id)
+	end
+	if self.state == 1 then
+		self.character = factory.create("/intro#intro_character_factory",
+			vmath.vector3(190, 180, 0.82), nil,
+			{type = math.random(1, 6)})
+		self.state = 2
+	elseif self.state == 2 then -- Moving into big TV
+		local pos = go.get_position(self.character)
+		pos.x = pos.x + 50.0 * dt
+		if pos.x >= 258.0 then
+			pos.x = 258.0
+			self.state = 3
+		end
+		go.set_position(pos, self.character)
+	elseif self.state == 3 then -- Waiting for TV
+		-- Find nearest TV to jump into
+		self.target_tv = nil
+		for i, tv_id in ipairs(self.tvs) do
+			local p = go.get_position(tv_id)
+			if p.x > 332.0 and p.x < 342.0 then
+				self.target_tv = tv_id
+			end
+		end
+		if self.target_tv ~= nil then
+			self.jump_speed = 100.0
+			self.state = 4
+		end
+	elseif self.state == 4 then -- Jumping
+		local pos = go.get_position(self.character)
+		self.jump_speed = self.jump_speed - dt * 200.0
+		pos.y = pos.y + self.jump_speed * dt
+		go.set_position(pos, self.character)
+		if pos.y <= 72.0 then
+			msg.post(self.character, "landed", {tv = self.target_tv})
+			self.character = nil
+			self.state = 1
+		end
+	end
 end
 
 function late_update(self, dt)
