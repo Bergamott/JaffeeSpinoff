@@ -1,0 +1,86 @@
+LEVEL_DIGIT_FRAMES = {hash("0"), hash("1"), hash("2"), hash("3"),
+	hash("4"), hash("5"), hash("6"), hash("7"), hash("8"), hash("9")}
+
+LEVEL_GOALS = {6, 4, 4, 5, 5, 6}
+
+local function hide(self)
+	msg.post(".", "release_input_focus")
+	msg.post(".", "disable")
+	go.set_position(vmath.vector3(0,0,-1.0))
+end
+
+local function show(self)
+	local goal = LEVEL_GOALS[math.min(self.level,#LEVEL_GOALS)]
+	go.set_scale(vmath.vector3(goal*0.7, 1.0, 1.0), "/goalpost")
+	sprite.play_flipbook("/level#digit1", LEVEL_DIGIT_FRAMES[math.floor(self.level / 10) % 10 + 1])
+	sprite.play_flipbook("/level#digit2", LEVEL_DIGIT_FRAMES[self.level % 10 + 1])
+	msg.post(".", "acquire_input_focus")
+	msg.post(".", "enable")
+	go.set_position(vmath.vector3(0,0,0.8))
+end
+
+function init(self)
+	self.level = 1
+	self.state = 0
+	self.timer = 0
+	hide(self)
+end
+
+function final(self)
+	-- Add finalization code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function update(self, dt)
+	if self.state == 1 then
+		self.timer = self.timer - dt
+		if self.timer < 0 then
+			self.state = 0
+			msg.post("/game_area#game_area", "start", {level = self.level})
+			hide(self)
+		end
+	end
+end
+
+function late_update(self, dt)
+	-- This function is called at the end of update cycle but before render
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function fixed_update(self, dt)
+	-- This function is called if 'Fixed Update Frequency' is enabled in the Engine section of game.project
+	-- Can be coupled with fixed updates of the physics simulation if 'Use Fixed Timestep' is enabled in
+	-- Physics section of game.project
+	-- Add update code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("show") then
+		self.level = message.level
+		self.timer = 3.0
+		self.state = 1
+		show(self)
+	end
+end
+
+function on_input(self, action_id, action)
+	-- Add input-handling code here. The game object this script is attached to
+	-- must have acquired input focus:
+	--
+	--    msg.post(".", "acquire_input_focus")
+	--
+	-- All mapped input bindings will be received. Mouse and touch input will
+	-- be received regardless of where on the screen it happened.
+	-- Learn more: https://defold.com/manuals/input/
+	-- Remove this function if not needed
+end
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Learn more: https://defold.com/manuals/hot-reload/
+	-- Remove this function if not needed
+end

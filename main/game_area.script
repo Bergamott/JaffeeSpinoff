@@ -11,6 +11,16 @@ local function sign(v)
 	return v > 0 and 1 or (v == 0 and 0 or -1)
 end
 
+local function show(self)
+	msg.post(self.characters[self.selected], "activate")
+	msg.post(".", "acquire_input_focus")	
+end
+
+local function hide(self)
+	msg.post(self.characters[self.selected], "deactivate")
+	msg.post(".", "release_input_focus")
+end
+
 local function setup_characters(self)
 	for i=0,5 do
 		local pos = vmath.vector3(260.0+48.0*((i%3)-1.0), 188.0+56.0*(0.5-math.floor(i/3)), 0.1)
@@ -18,15 +28,12 @@ local function setup_characters(self)
 		table.insert(self.characters, id)
 	end
 	self.selected = 1
-	msg.post(self.characters[self.selected], "activate")
-	msg.post(".", "acquire_input_focus")
+	self.state = 0
 end
 
 function init(self)
 	-- Set up position tables for squircle
 	local len = 0.0
-	--local lastx = 272.0 + 170.0
-	--local lasty = 188.0
 	local lastx = 1.0
 	local lasty = 0.0
 		group_data.xpos[1] = lastx
@@ -49,9 +56,8 @@ function init(self)
 	self.angle = 0
 	self.tv_speed = 0.3
 	self.counter = 0
-	setup_characters(self)
-
-	self.state = 0
+	self.level = 1
+	self.state = -1
 end
 
 function update(self, dt)
@@ -99,7 +105,10 @@ function on_message(self, message_id, message, sender)
 			self.counter = 2.0
 			self.state = 4
 		end
-
+	elseif message_id == hash("start") then
+		self.level = message.level
+		setup_characters(self)
+		show(self)
 	end
 end
 
