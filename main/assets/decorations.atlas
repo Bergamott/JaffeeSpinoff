@@ -55,4 +55,20 @@ images {
 images {
   image: "/main/assets/images/9.png"
 }
+images {
+  image: "/main/assets/images/goal.png"
+}
+images {
+  image: "/main/assets/images/goalpost.png"
+  pivot_x: 0.0
+}
+images {
+  image: "/main/assets/images/gray.png"
+}
+images {
+  image: "/main/assets/images/darkest.png"
+}
+images {
+  image: "/main/assets/images/game_over.png"
+}
 extrude_borders: 2

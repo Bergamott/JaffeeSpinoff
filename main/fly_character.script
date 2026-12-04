@@ -10,7 +10,7 @@ end
 
 function update(self, dt)
 	local pos = go.get_position()
-	if pos.y < -100.0 then
+	if pos.y < -100.0 or pos.x < 0.0 or pos.x > 540.0 then
 		msg.post("/game_area#game_area", "missed", {id = go.get_id()})
 		go.delete()
 	end
